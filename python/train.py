@@ -125,6 +125,8 @@ def train() -> None:
     model = ticket_model(num_classes=num_classes)
     compile_model(model, train_config.learning_rate)
 
+    model.summary(print_fn=logging.info)
+
     callbacks = [
         tf.keras.callbacks.EarlyStopping(
             monitor="val_loss",
@@ -163,6 +165,7 @@ def train() -> None:
     best_model.save(model_h5)
     logging.info("Exported trained model to %s", model_h5)
 
+    label_metadata = dataset_builder.export_label_metadata(splits.encoders)
     metadata = {
         "image_spec": {
             "size": list(DEFAULT_IMAGE_SPEC.size),
@@ -170,7 +173,8 @@ def train() -> None:
             "mean": list(DEFAULT_IMAGE_SPEC.mean),
             "std": list(DEFAULT_IMAGE_SPEC.std),
         },
-        "labels": dataset_builder.export_label_metadata(splits.encoders),
+        "labels": label_metadata,
+        "label_order": list(label_metadata.keys()),
         "training": {
             "epochs": train_config.epochs,
             "learning_rate": train_config.learning_rate,

@@ -224,10 +224,10 @@ class TicketDatasetBuilder:
         mask = self._load_mask(mask_path, image.shape[:2])
 
         image = cv2.resize(image, self.image_spec.size, interpolation=cv2.INTER_AREA)
-    mask = cv2.resize(mask, self.image_spec.size, interpolation=cv2.INTER_NEAREST)
+        mask = cv2.resize(mask, self.image_spec.size, interpolation=cv2.INTER_NEAREST)
 
-    image = image.astype(np.float32) / 255.0
-    mask = (mask.astype(np.float32) / 255.0)
+        image = image.astype(np.float32) / 255.0
+        mask = (mask.astype(np.float32) / 255.0)
 
         combined = np.concatenate([image, mask[..., None]], axis=-1)
 
